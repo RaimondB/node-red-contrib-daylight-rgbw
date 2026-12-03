@@ -26,7 +26,7 @@ The typical setup is shown below:
 
 Also see this link for an [importable version of the example](https://raw.githubusercontent.com/RaimondB/node-red-contrib-daylight-rgbw/master/examples/daylight-flow-basic.json).
 
-Note: **Requires Node-RED 4 or later on Node.js 22 or later.** This node supports the Node-RED majors that are still active or in maintenance (see the [Node-RED release plan](https://nodered.org/about/releases/)) and the Node.js LTS versions that are not end-of-life. Dropping support for an older version is released as a new major version. CI tests the minimum versions on every pull request.
+Note: **Requires Node-RED 4 or later on Node.js 22 or later.** This node supports the Node-RED majors that are still active or in maintenance (see the [Node-RED release plan](https://nodered.org/about/releases/)) and the Node.js LTS versions that are not end-of-life. Dropping support for an older version is released as a new major version. CI tests the minimum versions on every pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full policy.
 
 This example follows the rules below:
 
