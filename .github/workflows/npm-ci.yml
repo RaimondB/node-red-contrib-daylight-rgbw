@@ -1,6 +1,7 @@
 # Runs the Mocha test suite on every PR to master across supported
 # Node.js versions, and publishes a per-version test report check.
-# The release-check job guards the publish toolchain (see below).
+# The floor job tests the minimum versions package.json declares, and
+# the release-check job guards the publish toolchain and semver (see below).
 
 name: NPM-CI
 
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [22.x, 24.x, 26.x]
     steps:
       - uses: actions/checkout@v7
       # Install with the release Node version (npm 11+, the npm that
@@ -43,6 +44,37 @@ jobs:
           path: test-results.json
           reporter: mocha-json
 
+  # Tests the minimum versions package.json declares (node-red.version and
+  # engines.node), so the floor users are promised is the floor CI runs.
+  # Policy: the minimum is the oldest Node-RED major that is still active or
+  # in maintenance (nodered.org/about/releases) and the oldest Node.js LTS
+  # that is not end-of-life. Raising either is a breaking change; the
+  # release-check job enforces that it is released as a major version.
+  floor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use release Node.js version for install
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - run: npm ci
+      - name: Install the declared minimum Node-RED
+        id: floor
+        run: |
+          nr=$(node -p "require('./package.json')['node-red'].version.replace(/^>=\\s*/, '')")
+          nv=$(node -p "require('./package.json').engines.node.replace(/^>=\\s*/, '')")
+          echo "Declared floor: Node-RED $nr on Node.js $nv"
+          echo "node=$nv" >> "$GITHUB_OUTPUT"
+          npm install --no-save --ignore-scripts --no-audit --no-fund "node-red@$nr"
+      - name: Use minimum Node.js ${{ steps.floor.outputs.node }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.floor.outputs.node }}
+      - run: npm test
+
   # Runs the release toolchain exactly as npm-publish.yml does (same Node
   # version, same lockfile), so a dependency bump that would break the
   # publish on master fails here on the PR instead. On a pull request,
@@ -54,6 +86,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0     # base branch + PR commits for the semver check
       - name: Use release Node.js version
         uses: actions/setup-node@v7
         with:
@@ -68,3 +102,5 @@ jobs:
           printf '%s\n' 11.5.1 "$v" | sort -V -C
       - name: semantic-release loads on the release Node version
         run: npx --no-install semantic-release
+      - name: Raising a minimum platform version is a major release
+        run: node .github/scripts/check-floor-semver.mjs
