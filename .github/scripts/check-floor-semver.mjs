@@ -10,6 +10,12 @@ import { readFileSync } from "node:fs";
 import { analyzeCommits } from "@semantic-release/commit-analyzer";
 
 const base = process.argv[2] || `origin/${process.env.GITHUB_BASE_REF || "master"}`;
+// The base ref ends up in git arguments: accept only a plain ref name, so it
+// can never be read as an option (e.g. "--output=...").
+if (!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(base) || base.includes("..")) {
+  console.error(`Refusing unexpected base ref: ${JSON.stringify(base)}`);
+  process.exit(2);
+}
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
 
 const floors = (pkg) => ({
@@ -23,7 +29,7 @@ const minOf = (range) =>
     .map((m) => [Number(m[1]), Number(m[2] ?? 0), Number(m[3] ?? 0)])
     .sort(cmp)[0] ?? [0, 0, 0];
 
-const before = floors(JSON.parse(git("show", `${base}:package.json`)));
+const before = floors(JSON.parse(git("show", "--end-of-options", `${base}:package.json`)));
 const after = floors(JSON.parse(readFileSync("package.json", "utf8")));
 const raised = Object.keys(after).filter((k) => cmp(minOf(after[k]), minOf(before[k])) > 0);
 if (raised.length === 0) {
@@ -39,7 +45,7 @@ const entry = releaserc.plugins.find(
   (p) => (Array.isArray(p) ? p[0] : p) === "@semantic-release/commit-analyzer",
 );
 const pluginConfig = Array.isArray(entry) ? entry[1] : {};
-const commits = git("log", "--no-merges", "--format=%H%x1f%B%x1e", `${base}..HEAD`)
+const commits = git("log", "--no-merges", "--format=%H%x1f%B%x1e", "--end-of-options", `${base}..HEAD`)
   .split("\x1e")
   .map((s) => s.trim())
   .filter(Boolean)
@@ -53,7 +59,8 @@ const type = await analyzeCommits(pluginConfig, {
   options: {},
   logger: { log() {}, error: console.error },
 });
-console.log(`semantic-release would make ${type ? `a ${type}` : "no"} release from ${commits.length} commit(s).`);
+const kind = type ? `a ${type}` : "no";
+console.log(`semantic-release would make ${kind} release from ${commits.length} commit(s).`);
 if (type !== "major") {
   console.error(
     "Raising a minimum platform version is a breaking change. Add a footer\n" +
