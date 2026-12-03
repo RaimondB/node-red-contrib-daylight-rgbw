@@ -30,7 +30,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-      - run: npm ci
+      - run: npm ci --ignore-scripts   # no dependency lifecycle scripts in CI
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7
         with:
@@ -60,7 +60,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-      - run: npm ci
+      - run: npm ci --ignore-scripts   # no dependency lifecycle scripts in CI
       - name: Install the declared minimum Node-RED
         id: floor
         run: |
@@ -92,7 +92,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-      - run: npm ci
+      - run: npm ci --ignore-scripts   # no dependency lifecycle scripts in CI
       - name: Local npm supports OIDC trusted publishing
         # @semantic-release/npm runs node_modules/.bin/npm (preferLocal);
         # npm < 11.5.1 has no native OIDC and publish fails with ENEEDAUTH.
