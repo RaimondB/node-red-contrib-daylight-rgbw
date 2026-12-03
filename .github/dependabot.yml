@@ -20,6 +20,12 @@ updates:
   - dependency-name: "serialize-javascript"
   - dependency-name: "picomatch"
   - dependency-name: "ip-address"
+  # semantic-release majors: 26 needs Node >= 26.13 and ships beta plugins
+  # (@semantic-release/npm 14 beta does the npm OIDC publish). Stay on 25
+  # (patch/minor still flow) until 26's plugins are stable; then bump
+  # .node-version and semantic-release together (release-check verifies).
+  - dependency-name: "semantic-release"
+    update-types: ["version-update:semver-major"]
 - package-ecosystem: github-actions
   directory: "/"
   schedule:

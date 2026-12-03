@@ -18,7 +18,7 @@
     "suncalc": "^2.0.1"
   },
   "engines": {
-    "node": ">=18.5"
+    "node": ">=22"
   },
   "keywords": [
     "node-red",
@@ -26,7 +26,7 @@
     "rgbw"
   ],
   "node-red": {
-    "version": ">=3.0.0",
+    "version": ">=4.0.0",
     "nodes": {
       "daylight-rgbw": "daylight-rgbw.js",
       "animate-rgbw": "animate-rgbw.js"
