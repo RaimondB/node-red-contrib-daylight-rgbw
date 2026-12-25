@@ -49,26 +49,26 @@ module.exports = function(RED) {
         this.colorTemp = this.minTemp;
         this.colorTempUnit = n.colorTempUnit || "K";
 
-        this.log("Configured colorTempUnit:" + this.colorTempUnit );
+        this.debug("Configured colorTempUnit:" + this.colorTempUnit );
 
         var node = this;
   
         // This will be executed on every input message
         this.on('input', function (msg) {
         
-            this.log("Received Topic:" + msg.topic);
+            this.debug("Received Topic:" + msg.topic);
 
             if(msg.topic == "date-time")
             {
                 this.dateTime = msg.payload;
-                this.log("Received dt:" + this.dateTime);
+                this.debug("Received dt:" + this.dateTime);
                 
 
                 var positionResult = SunCalc.getPosition(this.dateTime, this.latitude, this.longitude);
-                this.log("Sun position:" + positionResult.altitude);
+                this.debug("Sun position:" + positionResult.altitude);
 
                 var fraction = positionResult.altitude * 2.0 / Math.PI;
-                this.log("Sun position fraction:" + fraction);
+                this.debug("Sun position fraction:" + fraction);
 
                 this.colorTemp = (this.minTemp * 1.0) + (Math.max(fraction,0) * (this.maxTemp-this.minTemp));
             } else if(msg.topic == "color-temp")
@@ -96,7 +96,7 @@ module.exports = function(RED) {
                 return;
             }
 
-            this.log("Color-temp:" + this.colorTemp);
+            this.debug("Color-temp:" + this.colorTemp);
 
             this.status({fill:"yellow",shape:"ring",text:"calculating for:" + this.colorTemp.toFixed(1)});
 

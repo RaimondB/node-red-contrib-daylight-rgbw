@@ -1,0 +1,151 @@
+[
+  {
+    "id": "a1b2c3d4e5f60001",
+    "type": "tab",
+    "label": "Animate RGBW example"
+  },
+  {
+    "id": "a1b2c3d4e5f60002",
+    "type": "inject",
+    "z": "a1b2c3d4e5f60001",
+    "name": "Start",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "START",
+    "payloadType": "str",
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "a1b2c3d4e5f60004"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d4e5f60003",
+    "type": "inject",
+    "z": "a1b2c3d4e5f60001",
+    "name": "Stop",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "STOP",
+    "payloadType": "str",
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "a1b2c3d4e5f60004"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d4e5f60004",
+    "type": "animate-rgbw",
+    "z": "a1b2c3d4e5f60001",
+    "name": "Rainbow",
+    "topic": "animate-rgbw",
+    "whiteLevel": 50,
+    "animationType": "R",
+    "changeInterval": 100,
+    "x": 340,
+    "y": 190,
+    "wires": [
+      [
+        "a1b2c3d4e5f60005"
+      ],
+      [
+        "a1b2c3d4e5f60006"
+      ],
+      [
+        "a1b2c3d4e5f60007"
+      ],
+      [
+        "a1b2c3d4e5f60008"
+      ]
+    ]
+  },
+  {
+    "id": "a1b2c3d4e5f60005",
+    "type": "debug",
+    "z": "a1b2c3d4e5f60001",
+    "name": "Red percentage",
+    "active": true,
+    "tosidebar": false,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 560,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "a1b2c3d4e5f60006",
+    "type": "debug",
+    "z": "a1b2c3d4e5f60001",
+    "name": "Green percentage",
+    "active": true,
+    "tosidebar": false,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 560,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "a1b2c3d4e5f60007",
+    "type": "debug",
+    "z": "a1b2c3d4e5f60001",
+    "name": "Blue percentage",
+    "active": true,
+    "tosidebar": false,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 560,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "a1b2c3d4e5f60008",
+    "type": "debug",
+    "z": "a1b2c3d4e5f60001",
+    "name": "White percentage",
+    "active": true,
+    "tosidebar": false,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 560,
+    "y": 280,
+    "wires": []
+  }
+]

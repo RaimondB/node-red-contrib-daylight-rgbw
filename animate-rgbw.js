@@ -177,7 +177,7 @@ module.exports = function(RED) {
         this.changeInterval = Number(n.changeInterval) | 100;
 
         this.stopAnimating = true;
-        this.log("Received Animationtype:" + n.animationType);
+        this.debug("Received Animationtype:" + n.animationType);
         this.colorSource = createColorSource(n.animationType);
 
         if(!this.colorSource)
@@ -194,7 +194,7 @@ module.exports = function(RED) {
         
             if(msg.topic)
             {
-                this.log("Received Topic:" + msg.topic);
+                this.debug("Received Topic:" + msg.topic);
             }
             if(msg.topic == "white-level")
             {
@@ -227,7 +227,7 @@ module.exports = function(RED) {
             this.stopAnimating = true;
             if(this.lastTimeout)
             {
-                this.log("Clear previous timer");
+                this.debug("Clear previous timer");
                 //Make sure to cancel running animations on redeploy
                 clearTimeout(this.lastTimeout);
             }

@@ -20,6 +20,18 @@ updates:
   - dependency-name: "serialize-javascript"
   - dependency-name: "picomatch"
   - dependency-name: "ip-address"
+  # Bundled inside npm itself, also in the latest 12.2.3 (2026-12-25); a new
+  # npm release brings the fixes, and npm updates still flow.
+  - dependency-name: "tar"
+  - dependency-name: "minimatch"
+  - dependency-name: "glob"
+  - dependency-name: "promzard"
+  - dependency-name: "postcss-selector-parser"
+  # Used by cheerio, which Node-RED pins. The fixed majors break the latest
+  # cheerio (1.2.0), so they arrive with a node-red update.
+  - dependency-name: "domutils"
+  - dependency-name: "css-what"
+  - dependency-name: "parse5"
   # semantic-release majors: 26 needs Node >= 26.13 and ships beta plugins
   # (@semantic-release/npm 14 beta does the npm OIDC publish). Stay on 25
   # (patch/minor still flow) until 26's plugins are stable; then bump

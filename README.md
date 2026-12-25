@@ -57,6 +57,15 @@ The result will internally be caculated in Kelvin.
 
 A second node within this package offers RGB animations. Currently 2 modes exist: disco (random colors) and rainbow (walking all possible colors)
 
+- **Start:** send the node any message, for instance from an Inject node.
+- **Stop:** send a message with the text `STOP` as payload. All four outputs then go to 0.
+
+See the [importable example](https://raw.githubusercontent.com/RaimondB/node-red-contrib-daylight-rgbw/master/examples/animate-flow-basic.json) with a start and a stop button, also under **Import → Examples** in Node-RED.
+
+## Logging
+
+Both nodes write their details, like the sun position, at log level _debug_. To see them, set the console [logging level](https://nodered.org/docs/user-guide/runtime/logging) to `debug` in your `settings.js`.
+
 ## Installation
 
 First go to your .node-red directory, then run the command below (or just install from the palette manager)
