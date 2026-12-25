@@ -3,9 +3,6 @@
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
     "@semantic-release/npm",
-    "@semantic-release/github",
-    ["@semantic-release/exec", {
-      "publishCmd": "docker run --rm raimondb/node-red-refresher node-red-contrib-daylight-rgbw"
-    }]
+    "@semantic-release/github"
   ]
 }

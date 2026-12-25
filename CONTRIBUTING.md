@@ -28,6 +28,9 @@ and to AI assistants (see `CLAUDE.md`).
    semantic-release, which picks the version from the commit messages,
    publishes to npm with provenance (OIDC, no token), and creates the GitHub
    release.
+   If the [Node-RED site](https://flows.nodered.org/node/node-red-contrib-daylight-rgbw)
+   still shows the old version after a while, sign in there and use its
+   refresh button.
 
 Dependabot PRs follow the same path. `dependabot-auto-merge.yml` auto-merges
 npm patch/minor updates and `actions/*` updates once CI is green; npm
