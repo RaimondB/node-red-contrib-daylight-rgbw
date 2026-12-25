@@ -13,7 +13,6 @@
   },
   "homepage": "https://github.com/RaimondB/node-red-contrib-daylight-rgbw#readme",
   "dependencies": {
-    "bluebird": "^3.7.2",
     "color-temperature": "^0.2.7",
     "suncalc": "^2.0.1"
   },
@@ -44,5 +43,9 @@
   },
   "scripts": {
     "test": "mocha \"test/**/*_spec.js\""
+  },
+  "overrides": {
+    "axios": "^1.22.0",
+    "semver": "^7.8.6"
   }
 }
