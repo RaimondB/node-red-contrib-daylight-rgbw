@@ -197,4 +197,29 @@ describe('daylight-rgbw Node', function () {
       }  
     });
   });
+
+  it('should not write to the log at info level', function (done) {
+    var flow = [
+      { id: "f1", type: "tab", label: "Test flow" },
+      { id: "n1", z: "f1", type: "daylight-rgbw", name: "daylight-rgbw", topic: "t",
+        minColorTemp: 1000, maxColorTemp: 6000, whiteLevel: 50, latitude: 52, longitude: 5,
+        wires: [["n2"], [], [], [], []] },
+      { id: "n2", z: "f1", type: "helper" }
+    ];
+    helper.load(sutNode, flow, function () {
+      var n1 = helper.getNode("n1");
+      helper.getNode("n2").on("input", function () {
+        try {
+          var lines = helper.log().args.map(a => a[0])
+            .filter(e => e.type === "daylight-rgbw");
+          lines.filter(e => e.level <= 40 /* info and more severe */).map(e => e.msg).should.eql([]);
+          lines.map(e => e.msg).join().should.containEql("Sun position");
+          done();
+        } catch (err) { done(err); }
+      });
+      n1.receive({ topic: "item-switch", payload: "OFF" });
+      n1.receive({ topic: "date-time", payload: new Date() });
+      n1.receive({ topic: "item-switch", payload: "ON" });
+    });
+  });
 });

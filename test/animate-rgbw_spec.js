@@ -68,4 +68,37 @@ describe('animate-rgbw Node', function () {
       }  
     });
   });
+
+  it('should start and stop with the messages from the example flow', function (done) {
+    var flow = require("../examples/animate-flow-basic.json")
+      .map(n => n.type === "debug" || n.type === "inject" ? { ...n, type: "helper" } : n);
+    helper.load(sutNode, flow, function () {
+      var animate = helper.getNode("a1b2c3d4e5f60004");
+      var last = {}, count = 0;
+      ["5", "6", "7", "8"].forEach(function (i) {
+        helper.getNode("a1b2c3d4e5f6000" + i).on("input", function (msg) {
+          last[i] = msg.payload;
+          count++;
+        });
+      });
+      animate.receive({ payload: "START" });
+      setTimeout(function () {
+        try {
+          count.should.be.above(4);
+          (last["5"] + last["6"] + last["7"]).should.be.above(0);
+        } catch (err) { return done(err); }
+        animate.receive({ payload: "STOP" });
+        setTimeout(function () {
+          var stoppedAt = count;
+          setTimeout(function () {
+            try {
+              last.should.eql({ "5": 0, "6": 0, "7": 0, "8": 0 });
+              count.should.equal(stoppedAt);
+              done();
+            } catch (err) { done(err); }
+          }, 250);
+        }, 250);
+      }, 400);
+    });
+  });
 });
